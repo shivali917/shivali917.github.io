@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivali Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #11111a;
+      --card: #16161f;
+      --border: rgba(255,255,255,0.07);
+      --accent: #7fffb2;
+      --accent2: #a78bfa;
+      --accent3: #f472b6;
+      --text: #e8e8f0;
+      --muted: #7b7b9a;
+      --heading-font: 'DM Serif Display', serif;
+      --mono: 'DM Mono', monospace;
+      --body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* ── MESH GRADIENT BG ── */
+    .mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(127,255,178,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 80%, rgba(167,139,250,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 60% 30%, rgba(244,114,182,0.04) 0%, transparent 60%);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(10,10,15,0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--heading-font);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 3rem;
+      padding-top: 6rem;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent2);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-top: 1.5rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+
+    .hero-sub strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.65s forwards;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--card);
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+
+    .btn {
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.75rem;
+      border-radius: 4px;
+      border: 1px solid;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--muted);
+      color: var(--text);
+    }
+
+    /* ── SECTION LAYOUT ── */
+    .section-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 6rem 3rem;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 120px;
+    }
+
+    h2 {
+      font-family: var(--heading-font);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover { border-color: var(--accent2); }
+
+    .stat-num {
+      font-family: var(--heading-font);
+      font-size: 2.5rem;
+      color: var(--accent2);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: all 0.5s;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.6rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .tl-date {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .tl-role {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    .tl-org {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .tl-bullets {
+      list-style: none;
+    }
+
+    .tl-bullets li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: 0.35rem;
+    }
+
+    .tl-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 0.7rem;
+      top: 0.2rem;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--surface); }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      transition: all 0.3s;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .project-card.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .proj-icon {
+      font-size: 1.75rem;
+    }
+
+    .proj-award {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--accent3);
+      background: rgba(244,114,182,0.1);
+      border: 1px solid rgba(244,114,182,0.2);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .proj-title {
+      font-family: var(--heading-font);
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .proj-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .proj-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--accent2);
+      background: rgba(167,139,250,0.08);
+      border: 1px solid rgba(167,139,250,0.2);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.4s;
+    }
+
+    .skill-group.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .skill-group:hover { border-color: var(--accent); }
+
+    .skill-group-title {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-pill {
+      font-size: 0.82rem;
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+    }
+
+    /* ── HONORS ── */
+    #honors { background: var(--surface); }
+
+    .honors-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .honor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .honor-item.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .honor-item:hover { border-color: var(--accent2); }
+
+    .honor-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+    .honor-text { font-size: 0.88rem; color: var(--muted); }
+    .honor-text strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 0.1rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      text-align: center;
+    }
+
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      #hero, .section-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mesh"></div>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">Shivali Singh</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">CS @ Georgia Tech · Computational Biology Researcher</div>
+      <h1>Shivali<br><em>Singh</em></h1>
+      <p class="hero-sub">
+        Building at the intersection of <strong>machine learning</strong> and <strong>biology</strong> —
+        from transformer models for cancer biomarkers to spatial transcriptomics in tumor microenvironments.
+      </p>
+      <div class="hero-chips">
+        <span class="chip">Pancreatic Cancer</span>
+        <span class="chip">Spatial Transcriptomics</span>
+        <span class="chip">Deep Learning</span>
+        <span class="chip">NLP</span>
+        <span class="chip">Python · R · C++</span>
+        <span class="chip">Suwanee, GA</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+        <a href="#experience" class="btn btn-ghost">View my work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-wrap">
+      <div class="section-label">About me</div>
+      <h2>Researcher. Engineer. Leader.</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a Computer Science student at <strong>Georgia Tech</strong> (graduating May 2029) with a minor in Linguistics, passionate about applying machine learning to solve hard problems in biomedicine.</p>
+          <p>My research spans computational biology, cancer genomics, and deep learning — I've worked across labs at <strong>Georgia Tech</strong> and <strong>Emory University</strong> on projects ranging from lncRNA biomarker discovery to spatial niche detection in pancreatic tumors.</p>
+          <p>Outside of research, I'm committed to <strong>CS education</strong> and community leadership, co-organizing Gwinnett County's annual hackathon and leading student government initiatives.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Research Lab Internships</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">1st</div>
+            <div class="stat-label">GA State Science Fair, Comp. Biology</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">4.48</div>
+            <div class="stat-label">High School GPA (GSMST)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">150+</div>
+            <div class="stat-label">Student Leaders Organized</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-wrap">
+      <div class="section-label">Experience</div>
+      <h2>Where I've worked</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="tl-date">Nov 2025 — Present</div>
+          <div class="tl-role">Research Intern</div>
+          <div class="tl-org">Shi Lab · Emory University, Atlanta, GA</div>
+          <ul class="tl-bullets">
+            <li>Conducting computational biology research using single-cell and spatial transcriptomics to study tumor microenvironment heterogeneity.</li>
+            <li>Applying machine learning and data analysis to identify gene expression patterns relevant to cancer progression.</li>
+            <li>Collaborating with graduate researchers to preprocess, analyze, and interpret large-scale biological datasets.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-date">Jun 2024 — Nov 2025</div>
+          <div class="tl-role">Research Intern</div>
+          <div class="tl-org">Zhang Lab · Georgia Institute of Technology, Atlanta, GA</div>
+          <ul class="tl-bullets">
+            <li>Worked on a deconvolution approach leveraging 3D layout of adjacent tissue slices and temporal behavior across slices.</li>
+            <li>Led a research project identifying prognostic spatial niches in pancreatic cancer using a disentangled graph variational autoencoder (DGVAE).</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-date">Nov 2022 — Aug 2023</div>
+          <div class="tl-role">Research Intern</div>
+          <div class="tl-org">Bhasin Lab · Emory University, Atlanta, GA</div>
+          <ul class="tl-bullets">
+            <li>Developed SurvivalGenie 2.0: a webtool for cancer survival analysis on single-cell RNA-seq and molecular inputs.</li>
+            <li>Investigated vein graft injury mechanisms post-cardiovascular bypass using snRNA-seq and spatial transcriptomics.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-date">May 2023 — May 2025</div>
+          <div class="tl-role">Core Officer</div>
+          <div class="tl-org">HackGwinnett · Gwinnett County, GA</div>
+          <ul class="tl-bullets">
+            <li>Led and organized the annual Gwinnett County hackathon hosted at GSMST.</li>
+            <li>Organized 150 student leaders; ran monthly sessions on CS topics from computer vision to cryptography.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-date">Jan 2023 — May 2025</div>
+          <div class="tl-role">Student Government Leader</div>
+          <div class="tl-org">Gwinnett Student Leadership Team</div>
+          <ul class="tl-bullets">
+            <li>Led the Leadership Pathway; headed the Leaders of Tomorrow club and delivered 3 successful service projects in one semester.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-wrap">
+      <div class="section-label">Projects</div>
+      <h2>Research I'm proud of</h2>
+
+      <div class="project-card">
+        <div class="proj-top">
+          <div class="proj-icon">🧬</div>
+          <div class="proj-award">🏆 1st Place · GA State Science Fair</div>
+        </div>
+        <div class="proj-title">lncTransformer: Prognostic Biomarker Discovery for Pancreatic Cancer</div>
+        <p class="proj-desc">
+          Designed a custom Transformer-based deep learning architecture to identify long non-coding RNA (lncRNA) prognostic biomarkers for pancreatic cancer. Identified 11 candidate biomarkers currently undergoing in vitro validation. Presented at the Cancer Research and Drug Development Conference and AWSOM Symposium.
+        </p>
+        <div class="proj-tags">
+          <span class="proj-tag">Transformers</span>
+          <span class="proj-tag">lncRNA</span>
+          <span class="proj-tag">Pancreatic Cancer</span>
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">Deep Learning</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-wrap">
+      <div class="section-label">Skills</div>
+      <h2>Tools of the trade</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-title">Programming</div>
+          <div class="skill-list">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">R</span>
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">SQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">ML & Data Science</div>
+          <div class="skill-list">
+            <span class="skill-pill">scikit-learn</span>
+            <span class="skill-pill">numpy</span>
+            <span class="skill-pill">pandas</span>
+            <span class="skill-pill">Data Mining</span>
+            <span class="skill-pill">Transformers</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Computational Biology</div>
+          <div class="skill-list">
+            <span class="skill-pill">scRNA-seq</span>
+            <span class="skill-pill">Spatial Transcriptomics</span>
+            <span class="skill-pill">snRNA-seq</span>
+            <span class="skill-pill">Tumor Microenvironment</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Languages</div>
+          <div class="skill-list">
+            <span class="skill-pill">English (Native)</span>
+            <span class="skill-pill">Hindi (Native)</span>
+            <span class="skill-pill">Spanish (Intermediate)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONORS -->
+  <section id="honors">
+    <div class="section-wrap">
+      <div class="section-label">Recognition</div>
+      <h2>Honors &amp; Awards</h2>
+      <div class="honors-list">
+        <div class="honor-item">
+          <div class="honor-icon">🏆</div>
+          <div class="honor-text">
+            <strong>CTAE Student of the Year</strong>
+            GSMST · 2024
+          </div>
+        </div>
+        <div class="honor-item">
+          <div class="honor-icon">🥇</div>
+          <div class="honor-text">
+            <strong>GA State Science Fair — 1st Place</strong>
+            Computational Biology · 2024
+          </div>
+        </div>
+        <div class="honor-item">
+          <div class="honor-icon">🐾</div>
+          <div class="honor-text">
+            <strong>Boehringer Ingelheim Top Animal Health Project</strong>
+            GSEF · 2024
+          </div>
+        </div>
+        <div class="honor-item">
+          <div class="honor-icon">🎤</div>
+          <div class="honor-text">
+            <strong>Cancer Research & Drug Development Conference</strong>
+            Presenter · 2024
+          </div>
+        </div>
+        <div class="honor-item">
+          <div class="honor-icon">📊</div>
+          <div class="honor-text">
+            <strong>AWSOM Poster Presentation</strong>
+            Solo Project · 2024
+          </div>
+        </div>
+        <div class="honor-item">
+          <div class="honor-icon">📚</div>
+          <div class="honor-text">
+            <strong>AP Scholars Award</strong>
+            College Board
+          </div>
+        </div>
+        <div class="honor-item">
+          <div class="honor-icon">🎓</div>
+          <div class="honor-text">
+            <strong>Student of the Year</strong>
+            GSMST · GPA 4.48
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-wrap">
+      <div class="contact-inner">
+        <div class="section-label" style="justify-content:center;">Contact</div>
+        <h2>Let's connect</h2>
+        <p style="color:var(--muted); font-weight:300;">
+          I'm always open to research collaborations, internship opportunities, and interesting conversations about ML and computational biology.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:ssingh860@gatech.edu" class="contact-link">
+            ✉ ssingh860@gatech.edu
+          </a>
+          <a href="mailto:shivalisingh393@gmail.com" class="contact-link">
+            ✉ shivalisingh393@gmail.com
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="contact-link">
+            🔗 LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Shivali Singh</span>
+    <span>CS @ Georgia Tech · Computational Biology</span>
+  </footer>
+
+  <script>
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, entry.target.dataset.delay || 0);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.timeline-item, .project-card, .skill-group, .honor-item').forEach((el, i) => {
+      el.dataset.delay = (i % 4) * 80;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
