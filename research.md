@@ -6,62 +6,57 @@ permalink: /research.html
 ---
 # Research
 
-A few projects I've worked on across machine learning, neuroscience, and computational biology.
-
 <nav class="research-index" aria-label="Research projects">
   <a href="#neuroai">NeuroAI</a> · <a href="#organoids">Cellular phenotypes</a> · <a href="#mecp2">MECP2</a> · <a href="#cancer">Computational oncology</a>
 </nav>
 
-## Language models & dynamic brain connectivity {#neuroai}
+## Language model representations and dynamic functional connectivity {#neuroai}
 
 <div class="research-byline">LIT Lab · Georgia Tech · May 2026–present</div>
 
-I'm working on the question of whether representations from language models can predict changes in how different brain networks interact during story comprehension.
+Can representations from language models predict how brain-network connectivity changes as people listen to stories?
 
-I use GPT-2 representations, sliding-window functional connectivity, and ridge regression to model time-varying interactions across 366 brain-region pairs in naturalistic fMRI data. The initial benchmark included 84 stories, with story-grouped cross-validation, circular-shift null testing, and multiple-comparison correction.
+I develop encoding models that predict time-varying functional connectivity in naturalistic fMRI data. My approach combines contextual GPT-2 representations, sliding-window connectivity estimates, and ridge regression across 366 brain-region pairs.
 
-My current work also explores the reliability of dynamic connectivity and how different ways of aggregating language representations affect encoding performance.
+In an initial benchmark of 84 stories, I used story-grouped nested cross-validation, circular-shift null distributions, and multiple-comparison correction to evaluate predictive performance and statistical significance. I am now investigating the reliability of dynamic connectivity estimates and comparing methods for aggregating language model features over time.
 
-**Methods:** GPT-2, fMRI, ridge regression, Python, SLURM  
-**Mentorship:** Dr. Anya Ivanova and Dr. Jin Li  
-**Status:** Ongoing research
+**Methods:** GPT-2, fMRI, ridge regression, nested cross-validation, Python, SLURM  
+**Mentors:** Dr. Anya Ivanova and Dr. Jin Li
 
 ---
 
-## Learning cellular phenotypes in brain organoids {#organoids}
+## Characterizing cellular phenotypes in brain organoids {#organoids}
 
 <div class="research-byline">Shi Lab · Emory University · Aug 2025–present</div>
 
-I'm developing computational workflows to understand how disease-associated variants affect brain organoid cells. I work with spatial gene expression data and microscopy, using classification and unsupervised analysis to explore differences between experimental conditions.
+I develop computational methods to characterize cellular phenotypes associated with neurodevelopmental disorders using microscopy and spatial transcriptomic data.
 
-My work includes analyzing 25,000+ cells, training CNN classifiers on 2,992 two-channel microscopy crops, and evaluating generalization by holding out wells. I also build tools for image preprocessing, deconvolution, and quality control.
+My work includes spatial gene expression analysis across more than 25,000 cells and CNN-based classification of 2,992 two-channel microscopy crops. I evaluate classifier generalization using well-level holdout validation and use principal component analysis to examine learned features.
+
+I also develop workflows for image preprocessing, deconvolution, and quality control.
 
 **Methods:** CNNs, PCA, Scanpy, AnnData, Seurat, Python, MATLAB, Fiji  
-**Mentorship:** Dr. Hailing Shi  
-**Status:** Ongoing research
+**Mentor:** Dr. Hailing Shi
 
 ---
 
-## Investigating MECP2 missense variants {#mecp2}
+## Computational analysis of MECP2 missense variants {#mecp2}
 
 <div class="research-byline">Shi Lab · Emory University · 2025–present</div>
 
-I'm interested in connecting computational predictions of variant effects with experimental molecular biology. This project uses AlphaMissense and protein modeling to investigate potential structural and functional effects of disease-associated MECP2 missense variants, along with mutant construct design and molecular cloning.
+I use AlphaMissense variant-effect predictions and protein modeling to investigate disease-associated missense variants in *MECP2*. I also design primers and mutant constructs for molecular cloning.
 
-**Methods:** AlphaMissense, protein modeling, primer design, molecular cloning  
-**Status:** Ongoing research
+**Methods:** AlphaMissense, protein modeling, primer design, molecular cloning
 
 ---
 
-## Deep learning for pancreatic cancer {#cancer}
+## Deep learning for spatial transcriptomics and pancreatic cancer {#cancer}
 
 <div class="research-byline">Zhang Lab · Georgia Tech · Jun 2024–Feb 2025</div>
 
-I developed lncTransformer, a transformer-based model to discover candidate prognostic long non-coding RNA biomarkers in pancreatic cancer, identifying more than 10 candidates for further investigation.
+I developed lncTransformer, a transformer model for analyzing pancreatic cancer transcriptomic data that identified more than 10 candidate prognostic long non-coding RNA (lncRNA) biomarkers.
 
-I also developed a graph variational autoencoder to reconstruct three-dimensional tumor organization using spatial transcriptomic data.
+I also developed a graph variational autoencoder to reconstruct three-dimensional tumor organization from spatial transcriptomic data across adjacent tissue sections.
 
 **Methods:** Transformers, graph variational autoencoders, spatial transcriptomics  
-**Recognition:** First place in Computational Biology at the Georgia State Science Fair  
-**Status:** Past research
-
+**Recognition:** First place in Computational Biology, Georgia State Science Fair
