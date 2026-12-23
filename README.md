@@ -1,6 +1,6 @@
 # Shivali Singh — personal homepage
 
-An early-web-inspired personal academic site built with Jekyll, Markdown, Liquid, and a little CSS and JavaScript. Deployed through GitHub Pages' native branch-based Jekyll pipeline.
+A personal academic homepage built with Jekyll, Markdown, Liquid, and a little CSS and JavaScript. Deployed through GitHub Pages' native branch-based Jekyll pipeline.
 
 ## Edit the site
 

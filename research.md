@@ -49,7 +49,7 @@ My work includes analyzing 25,000+ cells, training CNN classifiers on 2,992 two-
 I'm interested in connecting computational predictions of variant effects with experimental molecular biology. This project uses AlphaMissense and protein modeling to investigate potential structural and functional effects of disease-associated MECP2 missense variants, along with mutant construct design and molecular cloning.
 
 **Methods:** AlphaMissense, protein modeling, primer design, molecular cloning  
-**Status:** Ongoing research; computational predictions require experimental validation
+**Status:** Ongoing research
 
 ---
 
@@ -63,8 +63,5 @@ I also developed a graph variational autoencoder to reconstruct three-dimensiona
 
 **Methods:** Transformers, graph variational autoencoders, spatial transcriptomics  
 **Recognition:** First place in Computational Biology at the Georgia State Science Fair  
-**Status:** Past research; candidate biomarkers require further validation
+**Status:** Past research
 
----
-
-<small>These are descriptions of my past and ongoing research projects, not a list of peer-reviewed publications.</small>
