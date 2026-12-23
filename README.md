@@ -1,16 +1,21 @@
-# Shivali Singh — Personal research portfolio
+# Shivali Singh — personal homepage
 
-Static, dependency-free HTML, CSS, and JavaScript website using open web standards and the Canvas API. The site has a responsive home page, project filters and expandable research notes, interactive illustrative network visualization, a persistent theme toggle, and a print-friendly CV page. No server, third-party tracking, API key, or paid software is required.
+An early-web-inspired personal academic site built with Jekyll, Markdown, Liquid, and a little CSS and JavaScript. Deployed through GitHub Pages' native branch-based Jekyll pipeline.
 
-## Run locally
+## Edit the site
 
-Serve the `dist` directory using any static web server (for example, `python3 -m http.server 8000 --directory dist`) and open http://localhost:8000. Deploy the contents of `dist` to any static host.
+- `index.html` — intro and research highlights
+- `research.md` — editable research descriptions
+- `cv.html` — printable CV
+- `_layouts/default.html` — shared navigation, sidebar, and footer
+- `assets/style.css` — site design and theme
+- `_config.yml` — Jekyll configuration
 
-## Edit
+For a local preview, install Ruby and Bundler, then run:
 
-- `dist/index.html`: page content and research projects
-- `dist/cv.html`: academic CV
-- `dist/styles.css`: design tokens, layout, responsive and print styles
-- `dist/script.js`: interactive network and illustrative graphics, filters, theme preference
+```sh
+bundle install
+bundle exec jekyll serve
+```
 
-The original graphics are conceptual illustrations, not actual experimental figures. Confirm the text and contact information with Shivali before making the site public.
+GitHub Pages builds the site from the root of `main` after changes are committed. The site does not use a custom domain or require server-side services.

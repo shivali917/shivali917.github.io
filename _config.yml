@@ -1,0 +1,10 @@
+title: Shivali Singh
+description: "Computer science, neuroscience, and computational biology."
+url: "https://shivali917.github.io"
+baseurl: ""
+lang: en
+markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
