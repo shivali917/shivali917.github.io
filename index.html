@@ -1,954 +1,137 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shivali Singh</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0a0f;
-      --surface: #11111a;
-      --card: #16161f;
-      --border: rgba(255,255,255,0.07);
-      --accent: #7fffb2;
-      --accent2: #a78bfa;
-      --accent3: #f472b6;
-      --text: #e8e8f0;
-      --muted: #7b7b9a;
-      --heading-font: 'DM Serif Display', serif;
-      --mono: 'DM Mono', monospace;
-      --body: 'DM Sans', sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--body);
-      font-size: 16px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* ── NOISE OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.35;
-    }
-
-    /* ── MESH GRADIENT BG ── */
-    .mesh {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(127,255,178,0.07) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 50% at 80% 80%, rgba(167,139,250,0.07) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 60% at 60% 30%, rgba(244,114,182,0.04) 0%, transparent 60%);
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 3rem;
-      background: rgba(10,10,15,0.8);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: var(--heading-font);
-      font-style: italic;
-      font-size: 1.25rem;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    /* ── SECTIONS ── */
-    section {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 0 3rem;
-      padding-top: 6rem;
-    }
-
-    .hero-inner {
-      max-width: 900px;
-    }
-
-    .hero-tag {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.15em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.2s forwards;
-    }
-
-    .hero-tag::before {
-      content: '';
-      display: block;
-      width: 2rem;
-      height: 1px;
-      background: var(--accent);
-    }
-
-    h1 {
-      font-family: var(--heading-font);
-      font-size: clamp(3.5rem, 8vw, 7rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      opacity: 0;
-      animation: fadeUp 0.7s 0.35s forwards;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--accent2);
-    }
-
-    .hero-sub {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 520px;
-      margin-top: 1.5rem;
-      font-weight: 300;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.5s forwards;
-    }
-
-    .hero-sub strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .hero-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.65s forwards;
-    }
-
-    .chip {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      background: var(--card);
-      transition: all 0.2s;
-    }
-
-    .chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .hero-cta {
-      margin-top: 2.5rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.8s forwards;
-    }
-
-    .btn {
-      text-decoration: none;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.8rem 1.75rem;
-      border-radius: 4px;
-      border: 1px solid;
-      transition: all 0.2s;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0a0a0f;
-      border-color: var(--accent);
-    }
-
-    .btn-primary:hover {
-      background: transparent;
-      color: var(--accent);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      border-color: var(--border);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--muted);
-      color: var(--text);
-    }
-
-    /* ── SECTION LAYOUT ── */
-    .section-wrap {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 6rem 3rem;
-    }
-
-    .section-label {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .section-label::after {
-      content: '';
-      display: block;
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-      max-width: 120px;
-    }
-
-    h2 {
-      font-family: var(--heading-font);
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 3rem;
-    }
-
-    /* ── ABOUT ── */
-    #about { background: var(--surface); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 1rem;
-    }
-
-    .about-text p strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      transition: border-color 0.2s;
-    }
-
-    .stat-card:hover { border-color: var(--accent2); }
-
-    .stat-num {
-      font-family: var(--heading-font);
-      font-size: 2.5rem;
-      color: var(--accent2);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.3rem;
-    }
-
-    /* ── EXPERIENCE ── */
-    .timeline {
-      position: relative;
-      padding-left: 2rem;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      width: 1px;
-      background: var(--border);
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 3rem;
-      opacity: 0;
-      transform: translateX(-12px);
-      transition: all 0.5s;
-    }
-
-    .timeline-item.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -2rem;
-      top: 0.6rem;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .tl-date {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      margin-bottom: 0.35rem;
-    }
-
-    .tl-role {
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 0.15rem;
-    }
-
-    .tl-org {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .tl-bullets {
-      list-style: none;
-    }
-
-    .tl-bullets li {
-      font-size: 0.9rem;
-      color: var(--muted);
-      padding-left: 1.2rem;
-      position: relative;
-      margin-bottom: 0.35rem;
-    }
-
-    .tl-bullets li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--accent2);
-      font-size: 0.7rem;
-      top: 0.2rem;
-    }
-
-    /* ── PROJECTS ── */
-    #projects { background: var(--surface); }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem;
-      transition: all 0.3s;
-      opacity: 0;
-      transform: translateY(16px);
-    }
-
-    .project-card.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent3);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-    }
-
-    .proj-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1rem;
-    }
-
-    .proj-icon {
-      font-size: 1.75rem;
-    }
-
-    .proj-award {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-      color: var(--accent3);
-      background: rgba(244,114,182,0.1);
-      border: 1px solid rgba(244,114,182,0.2);
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-    }
-
-    .proj-title {
-      font-family: var(--heading-font);
-      font-size: 1.4rem;
-      margin-bottom: 0.75rem;
-      color: var(--text);
-    }
-
-    .proj-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .proj-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.25rem;
-    }
-
-    .proj-tag {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--accent2);
-      background: rgba(167,139,250,0.08);
-      border: 1px solid rgba(167,139,250,0.2);
-      padding: 0.2rem 0.55rem;
-      border-radius: 3px;
-    }
-
-    /* ── SKILLS ── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-group {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.75rem;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: all 0.4s;
-    }
-
-    .skill-group.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    .skill-group:hover { border-color: var(--accent); }
-
-    .skill-group-title {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .skill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .skill-pill {
-      font-size: 0.82rem;
-      color: var(--text);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.7rem;
-      border-radius: 4px;
-    }
-
-    /* ── HONORS ── */
-    #honors { background: var(--surface); }
-
-    .honors-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-    }
-
-    .honor-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1.25rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: all 0.2s;
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    .honor-item.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    .honor-item:hover { border-color: var(--accent2); }
-
-    .honor-icon { font-size: 1.3rem; flex-shrink: 0; }
-
-    .honor-text { font-size: 0.88rem; color: var(--muted); }
-    .honor-text strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 0.1rem; }
-
-    /* ── CONTACT ── */
-    #contact {
-      text-align: center;
-    }
-
-    .contact-inner {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-top: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 0.75rem 1.25rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--card);
-      transition: all 0.2s;
-    }
-
-    .contact-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 3rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { gap: 1.2rem; }
-      #hero, .section-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .about-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-    }
-
-    @media (max-width: 480px) {
-      .nav-links { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shivali Singh — computer science undergraduate at Georgia Tech, working at the intersection of machine learning, neuroscience and computational biology.">
+<meta name="theme-color" content="#0b111a">
+<title>Shivali Singh | Research & Engineering</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
 </head>
 <body>
-  <div class="mesh"></div>
-
-  <!-- NAV -->
-  <nav>
-    <span class="nav-logo">Shivali Singh</span>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-inner">
-      <div class="hero-tag">CS @ Georgia Tech · Computational Biology Researcher</div>
-      <h1>Shivali<br><em>Singh</em></h1>
-      <p class="hero-sub">
-        Building at the intersection of <strong>machine learning</strong> and <strong>biology</strong> —
-        from transformer models for cancer biomarkers to spatial transcriptomics in tumor microenvironments.
-      </p>
-      <div class="hero-chips">
-        <span class="chip">Pancreatic Cancer</span>
-        <span class="chip">Spatial Transcriptomics</span>
-        <span class="chip">Deep Learning</span>
-        <span class="chip">NLP</span>
-        <span class="chip">Python · R · C++</span>
-        <span class="chip">Suwanee, GA</span>
-      </div>
-      <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary">Get in touch</a>
-        <a href="#experience" class="btn btn-ghost">View my work</a>
-      </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="#about" aria-label="Shivali Singh, home"><span class="brand-mark">ss<span>.</span></span><span class="brand-name">Shivali Singh</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about" class="nav-link current">About</a><a href="#research" class="nav-link">Research</a><a href="#experience" class="nav-link">Experience</a><a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-actions"><a href="cv.html" class="nav-cv">CV</a><button id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme" title="Switch theme"><span aria-hidden="true">☼</span></button></div>
+  </div>
+</header>
+<main id="main">
+<section id="about" class="hero section-wrap">
+  <div class="hero-copy">
+    <p class="kicker"><span class="status-dot"></span> Georgia Institute of Technology</p>
+    <p class="hello">Hi, I'm</p>
+    <h1>Shivali<br> Singh<span class="name-dot">.</span></h1>
+    <p class="hero-deck">Exploring intelligence across <em>brains, models, and cells.</em></p>
+    <p class="intro">I'm a computer science undergraduate with a mathematics minor at Georgia Tech. I build machine learning models and computational tools to understand complex biological systems, from how the brain processes language to how disease changes cells.</p>
+    <div class="hero-links">
+      <a class="button primary" href="#research">Explore my research</a><a class="button secondary" href="cv.html">View my CV</a>
     </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-wrap">
-      <div class="section-label">About me</div>
-      <h2>Researcher. Engineer. Leader.</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>I'm a Computer Science student at <strong>Georgia Tech</strong> (graduating May 2029) with a minor in Linguistics, passionate about applying machine learning to solve hard problems in biomedicine.</p>
-          <p>My research spans computational biology, cancer genomics, and deep learning — I've worked across labs at <strong>Georgia Tech</strong> and <strong>Emory University</strong> on projects ranging from lncRNA biomarker discovery to spatial niche detection in pancreatic tumors.</p>
-          <p>Outside of research, I'm committed to <strong>CS education</strong> and community leadership, co-organizing Gwinnett County's annual hackathon and leading student government initiatives.</p>
-        </div>
-        <div class="about-stats">
-          <div class="stat-card">
-            <div class="stat-num">3+</div>
-            <div class="stat-label">Research Lab Internships</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">1st</div>
-            <div class="stat-label">GA State Science Fair, Comp. Biology</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">4.48</div>
-            <div class="stat-label">High School GPA (GSMST)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">150+</div>
-            <div class="stat-label">Student Leaders Organized</div>
-          </div>
-        </div>
+    <p class="hero-meta">Atlanta, GA <span>·</span> B.S. Computer Science, 2028</p>
+  </div>
+  <div class="hero-art" aria-label="Interactive illustrative network connecting language models, neural activity, and biological systems">
+    <div class="viz-header"><span class="viz-caption"><i></i> SYSTEMS OF INTELLIGENCE</span><button id="pause-viz" class="icon-button" aria-pressed="false" aria-label="Pause network animation" title="Pause animation"><span aria-hidden="true">Ⅱ</span></button></div>
+    <canvas id="network" aria-hidden="true"></canvas>
+    <div class="graph-key"><span><i class="key-dot teal"></i> Language models</span><span><i class="key-dot violet"></i> Brain networks</span><span><i class="key-dot amber"></i> Cellular systems</span></div>
+    <div class="viz-footer"><span>Illustrative network · drag nodes to explore</span><button id="reset-viz" class="text-btn">Reset</button></div>
+  </div>
+</section>
+<section class="affiliations section-wrap" aria-label="Research affiliations">
+  <div class="affiliation"><span class="lab-glyph gt">GT</span><div><strong>LIT Lab</strong><small>Georgia Tech · NeuroAI</small></div></div>
+  <div class="affiliation"><span class="lab-glyph emory">E</span><div><strong>Shi Lab</strong><small>Emory University · Computational biology</small></div></div>
+  <div class="affiliation"><span class="lab-glyph gt">GT</span><div><strong>Zhang Lab</strong><small>Georgia Tech · Spatial transcriptomics</small></div></div>
+</section>
+<section id="research" class="section-wrap content-section">
+  <div class="section-heading"><div><p class="eyebrow">RESEARCH</p><h2>Selected work</h2></div><p>Machine learning as a way to ask better questions about biological systems.</p></div>
+  <div class="filter-row" role="group" aria-label="Filter research projects">
+    <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" data-filter="neuroai" aria-pressed="false">NeuroAI</button>
+    <button class="filter" data-filter="biology" aria-pressed="false">Computational biology</button>
+    <button class="filter" data-filter="engineering" aria-pressed="false">Engineering</button>
+  </div>
+  <div class="projects" id="projects">
+    <article class="project featured" data-category="neuroai">
+      <div class="project-visual brain-visual"><canvas class="mini-viz" data-kind="connectivity" aria-hidden="true"></canvas><span class="visual-label">Illustration · dynamic connectivity</span></div>
+      <div class="project-body">
+        <div class="project-meta"><span class="category neuro">NEUROAI</span><span>2026 – present</span></div>
+        <h3>Can language models predict dynamic brain connectivity?</h3>
+        <p class="project-lab">LIT Lab · Georgia Tech</p>
+        <p>I use GPT-2 representations of naturalistic stories to model time-varying interactions among language, default mode, and multiple-demand brain networks.</p>
+        <div class="metrics"><div><strong>366</strong><small>brain-region pairs</small></div><div><strong>84</strong><small>stories in initial benchmark</small></div></div>
+        <div class="tags"><span>Transformers</span><span>fMRI</span><span>Ridge regression</span><span>HPC</span></div>
+        <details><summary>Research details</summary><div class="detail-content"><p>Build sliding-window functional connectivity pipelines, extract time-aligned language model features, and assess predictive performance on held-out stories. Evaluate reliability and statistical significance using grouped nested cross-validation, circular-shift null testing, and multiple-comparison correction.</p><p class="detail-note">Ongoing research · advised by Dr. Anya Ivanova, with mentorship from Dr. Jin Li.</p></div></details>
       </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="section-wrap">
-      <div class="section-label">Experience</div>
-      <h2>Where I've worked</h2>
-      <div class="timeline">
-
-        <div class="timeline-item">
-          <div class="tl-date">Nov 2025 — Present</div>
-          <div class="tl-role">Research Intern</div>
-          <div class="tl-org">Shi Lab · Emory University, Atlanta, GA</div>
-          <ul class="tl-bullets">
-            <li>Conducting computational biology research using single-cell and spatial transcriptomics to study tumor microenvironment heterogeneity.</li>
-            <li>Applying machine learning and data analysis to identify gene expression patterns relevant to cancer progression.</li>
-            <li>Collaborating with graduate researchers to preprocess, analyze, and interpret large-scale biological datasets.</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-date">Jun 2024 — Nov 2025</div>
-          <div class="tl-role">Research Intern</div>
-          <div class="tl-org">Zhang Lab · Georgia Institute of Technology, Atlanta, GA</div>
-          <ul class="tl-bullets">
-            <li>Worked on a deconvolution approach leveraging 3D layout of adjacent tissue slices and temporal behavior across slices.</li>
-            <li>Led a research project identifying prognostic spatial niches in pancreatic cancer using a disentangled graph variational autoencoder (DGVAE).</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-date">Nov 2022 — Aug 2023</div>
-          <div class="tl-role">Research Intern</div>
-          <div class="tl-org">Bhasin Lab · Emory University, Atlanta, GA</div>
-          <ul class="tl-bullets">
-            <li>Developed SurvivalGenie 2.0: a webtool for cancer survival analysis on single-cell RNA-seq and molecular inputs.</li>
-            <li>Investigated vein graft injury mechanisms post-cardiovascular bypass using snRNA-seq and spatial transcriptomics.</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-date">May 2023 — May 2025</div>
-          <div class="tl-role">Core Officer</div>
-          <div class="tl-org">HackGwinnett · Gwinnett County, GA</div>
-          <ul class="tl-bullets">
-            <li>Led and organized the annual Gwinnett County hackathon hosted at GSMST.</li>
-            <li>Organized 150 student leaders; ran monthly sessions on CS topics from computer vision to cryptography.</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-date">Jan 2023 — May 2025</div>
-          <div class="tl-role">Student Government Leader</div>
-          <div class="tl-org">Gwinnett Student Leadership Team</div>
-          <ul class="tl-bullets">
-            <li>Led the Leadership Pathway; headed the Leaders of Tomorrow club and delivered 3 successful service projects in one semester.</li>
-          </ul>
-        </div>
-
+    </article>
+    <article class="project" data-category="biology">
+      <div class="project-visual cell-visual"><canvas class="mini-viz" data-kind="cells" aria-hidden="true"></canvas><span class="visual-label">Illustration · cellular phenotypes</span></div>
+      <div class="project-body">
+        <div class="project-meta"><span class="category bio">COMPUTATIONAL BIOLOGY</span><span>2025 – present</span></div>
+        <h3>Learning disease-associated cellular phenotypes</h3>
+        <p class="project-lab">Shi Lab · Emory University</p>
+        <p>Developing image-based classification models and spatial transcriptomics workflows to study disease-associated phenotypes in brain organoids.</p>
+        <div class="metrics"><div><strong>25k+</strong><small>cells analyzed</small></div><div><strong>2,992</strong><small>microscopy crops</small></div></div>
+        <div class="tags"><span>CNNs</span><span>Scanpy</span><span>Spatial omics</span></div>
+        <details><summary>Research details</summary><div class="detail-content"><p>Analyze two-channel microscopy data, assess classifier generalization with well-level holdout validation, and use PCA to explore learned representations. Build automated image preprocessing, deconvolution, and quality control workflows.</p><p class="detail-note">Ongoing research · Dr. Hailing Shi.</p></div></details>
       </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-wrap">
-      <div class="section-label">Projects</div>
-      <h2>Research I'm proud of</h2>
-
-      <div class="project-card">
-        <div class="proj-top">
-          <div class="proj-icon">🧬</div>
-          <div class="proj-award">🏆 1st Place · GA State Science Fair</div>
-        </div>
-        <div class="proj-title">lncTransformer: Prognostic Biomarker Discovery for Pancreatic Cancer</div>
-        <p class="proj-desc">
-          Designed a custom Transformer-based deep learning architecture to identify long non-coding RNA (lncRNA) prognostic biomarkers for pancreatic cancer. Identified 11 candidate biomarkers currently undergoing in vitro validation. Presented at the Cancer Research and Drug Development Conference and AWSOM Symposium.
-        </p>
-        <div class="proj-tags">
-          <span class="proj-tag">Transformers</span>
-          <span class="proj-tag">lncRNA</span>
-          <span class="proj-tag">Pancreatic Cancer</span>
-          <span class="proj-tag">Python</span>
-          <span class="proj-tag">Deep Learning</span>
-        </div>
+    </article>
+    <article class="project" data-category="biology">
+      <div class="project-visual tumor-visual"><canvas class="mini-viz" data-kind="tumor" aria-hidden="true"></canvas><span class="visual-label">Illustration · spatial reconstruction</span></div>
+      <div class="project-body">
+        <div class="project-meta"><span class="category bio">COMPUTATIONAL ONCOLOGY</span><span>2024 – 2025</span></div>
+        <h3>Mapping pancreatic cancer with deep learning</h3>
+        <p class="project-lab">Zhang Lab · Georgia Tech</p>
+        <p>Designed lncTransformer to identify candidate prognostic long non-coding RNA biomarkers, alongside graph models for 3D tumor organization.</p>
+        <div class="metrics"><div><strong>10+</strong><small>candidate biomarkers</small></div><div><strong>1st</strong><small>place, state science fair*</small></div></div>
+        <div class="tags"><span>Transformers</span><span>Graph VAE</span><span>Transcriptomics</span></div>
+        <details><summary>Research details</summary><div class="detail-content"><p>Investigated transcriptomic biomarkers and developed a graph variational autoencoder to reconstruct tumor organization from adjacent spatial transcriptomic tissue sections.</p><p class="detail-note">*Georgia State Science Fair, Computational Biology. Candidate biomarkers require further validation.</p></div></details>
       </div>
-
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-wrap">
-      <div class="section-label">Skills</div>
-      <h2>Tools of the trade</h2>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <div class="skill-group-title">Programming</div>
-          <div class="skill-list">
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">R</span>
-            <span class="skill-pill">C++</span>
-            <span class="skill-pill">Java</span>
-            <span class="skill-pill">SQL</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-title">ML & Data Science</div>
-          <div class="skill-list">
-            <span class="skill-pill">scikit-learn</span>
-            <span class="skill-pill">numpy</span>
-            <span class="skill-pill">pandas</span>
-            <span class="skill-pill">Data Mining</span>
-            <span class="skill-pill">Transformers</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-title">Computational Biology</div>
-          <div class="skill-list">
-            <span class="skill-pill">scRNA-seq</span>
-            <span class="skill-pill">Spatial Transcriptomics</span>
-            <span class="skill-pill">snRNA-seq</span>
-            <span class="skill-pill">Tumor Microenvironment</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-title">Languages</div>
-          <div class="skill-list">
-            <span class="skill-pill">English (Native)</span>
-            <span class="skill-pill">Hindi (Native)</span>
-            <span class="skill-pill">Spanish (Intermediate)</span>
-          </div>
-        </div>
+    </article>
+    <article class="project" data-category="biology">
+      <div class="project-visual protein-visual"><canvas class="mini-viz" data-kind="protein" aria-hidden="true"></canvas><span class="visual-label">Illustration · protein modeling</span></div>
+      <div class="project-body">
+        <div class="project-meta"><span class="category bio">MOLECULAR BIOLOGY</span><span>2025 – present</span></div>
+        <h3>Investigating MECP2 missense variants</h3>
+        <p class="project-lab">Shi Lab · Emory University</p>
+        <p>Connecting computational variant-effect predictions with molecular cloning to investigate the potential effects of disease-associated MECP2 variants.</p>
+        <div class="tags"><span>AlphaMissense</span><span>Protein modeling</span><span>Molecular cloning</span></div>
+        <details><summary>Research details</summary><div class="detail-content"><p>Use AlphaMissense and protein modeling to investigate potential structural and functional effects of missense variants; design mutant constructs and primers for experimental molecular cloning.</p><p class="detail-note">Ongoing research · computational predictions are not experimental validation.</p></div></details>
       </div>
-    </div>
-  </section>
-
-  <!-- HONORS -->
-  <section id="honors">
-    <div class="section-wrap">
-      <div class="section-label">Recognition</div>
-      <h2>Honors &amp; Awards</h2>
-      <div class="honors-list">
-        <div class="honor-item">
-          <div class="honor-icon">🏆</div>
-          <div class="honor-text">
-            <strong>CTAE Student of the Year</strong>
-            GSMST · 2024
-          </div>
-        </div>
-        <div class="honor-item">
-          <div class="honor-icon">🥇</div>
-          <div class="honor-text">
-            <strong>GA State Science Fair — 1st Place</strong>
-            Computational Biology · 2024
-          </div>
-        </div>
-        <div class="honor-item">
-          <div class="honor-icon">🐾</div>
-          <div class="honor-text">
-            <strong>Boehringer Ingelheim Top Animal Health Project</strong>
-            GSEF · 2024
-          </div>
-        </div>
-        <div class="honor-item">
-          <div class="honor-icon">🎤</div>
-          <div class="honor-text">
-            <strong>Cancer Research & Drug Development Conference</strong>
-            Presenter · 2024
-          </div>
-        </div>
-        <div class="honor-item">
-          <div class="honor-icon">📊</div>
-          <div class="honor-text">
-            <strong>AWSOM Poster Presentation</strong>
-            Solo Project · 2024
-          </div>
-        </div>
-        <div class="honor-item">
-          <div class="honor-icon">📚</div>
-          <div class="honor-text">
-            <strong>AP Scholars Award</strong>
-            College Board
-          </div>
-        </div>
-        <div class="honor-item">
-          <div class="honor-icon">🎓</div>
-          <div class="honor-text">
-            <strong>Student of the Year</strong>
-            GSMST · GPA 4.48
-          </div>
-        </div>
+    </article>
+    <article class="project engineering-project" data-category="engineering">
+      <div class="project-visual engineering-visual"><canvas class="mini-viz" data-kind="flow" aria-hidden="true"></canvas><span class="visual-label">Illustration · connected workflows</span></div>
+      <div class="project-body">
+        <div class="project-meta"><span class="category engineering">SOFTWARE ENGINEERING</span><span>Summer 2026</span></div>
+        <h3>Building connected logistics software</h3>
+        <p class="project-lab">SaaS Logistic, LLC</p>
+        <p>Built full-stack software for quote, order and shipment workflows, working across Angular interfaces, backend APIs and cloud infrastructure.</p>
+        <div class="tags"><span>Angular</span><span>REST APIs</span><span>AWS</span><span>Testing</span></div>
+        <details><summary>Project details</summary><div class="detail-content"><p>Integrated frontend workflows with AWS API Gateway, implemented authentication and access controls using Amazon Cognito, and developed automated API tests to support reliable deployments.</p></div></details>
       </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-wrap">
-      <div class="contact-inner">
-        <div class="section-label" style="justify-content:center;">Contact</div>
-        <h2>Let's connect</h2>
-        <p style="color:var(--muted); font-weight:300;">
-          I'm always open to research collaborations, internship opportunities, and interesting conversations about ML and computational biology.
-        </p>
-        <div class="contact-links">
-          <a href="mailto:ssingh860@gatech.edu" class="contact-link">
-            ✉ ssingh860@gatech.edu
-          </a>
-          <a href="mailto:shivalisingh393@gmail.com" class="contact-link">
-            ✉ shivalisingh393@gmail.com
-          </a>
-          <a href="https://linkedin.com" target="_blank" class="contact-link">
-            🔗 LinkedIn
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <span>© 2025 Shivali Singh</span>
-    <span>CS @ Georgia Tech · Computational Biology</span>
-  </footer>
-
-  <script>
-    // Intersection Observer for scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, entry.target.dataset.delay || 0);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.timeline-item, .project-card, .skill-group, .honor-item').forEach((el, i) => {
-      el.dataset.delay = (i % 4) * 80;
-      observer.observe(el);
-    });
-  </script>
+    </article>
+  </div>
+</section>
+<section id="experience" class="section-wrap content-section experience">
+  <div class="section-heading"><div><p class="eyebrow">BACKGROUND</p><h2>Experience & education</h2></div><a class="inline-link" href="cv.html">Full curriculum vitae</a></div>
+  <div class="timeline">
+    <article class="timeline-row"><div class="timeline-date">May 2026 – present</div><div class="timeline-info"><h3>Undergraduate Researcher <span>·</span> LIT Lab</h3><p>Georgia Institute of Technology</p><p class="timeline-description">NeuroAI, language model representations, dynamic functional connectivity</p></div></article>
+    <article class="timeline-row"><div class="timeline-date">Aug 2025 – present</div><div class="timeline-info"><h3>Undergraduate Researcher <span>·</span> Shi Lab</h3><p>Emory University</p><p class="timeline-description">Machine learning for brain organoid imaging, spatial transcriptomics and molecular biology</p></div></article>
+    <article class="timeline-row"><div class="timeline-date">Jun – Sep 2026</div><div class="timeline-info"><h3>Software Engineering Intern</h3><p>SaaS Logistic, LLC</p><p class="timeline-description">Full-stack web development, cloud integration and automated testing</p></div></article>
+    <article class="timeline-row"><div class="timeline-date">Jun 2024 – Feb 2025</div><div class="timeline-info"><h3>Research Intern <span>·</span> Zhang Lab</h3><p>Georgia Institute of Technology</p><p class="timeline-description">Deep learning for spatial transcriptomics and computational oncology</p></div></article>
+    <article class="timeline-row"><div class="timeline-date">Aug 2025 – May 2028</div><div class="timeline-info"><h3>B.S. Computer Science <span>·</span> Minor in Mathematics</h3><p>Georgia Institute of Technology</p><p class="timeline-description">Advanced algorithms, linear algebra, differential equations, biochemistry</p></div></article>
+    <article class="timeline-row"><div class="timeline-date">2026 – present</div><div class="timeline-info"><h3>Vice President of Finance</h3><p>American Red Cross · Georgia Tech</p><p class="timeline-description">Chapter budgeting and resource allocation for service initiatives</p></div></article>
+  </div>
+  <div class="toolkit"><h3>Research toolkit</h3><div class="toolkit-grid"><div><small>Machine learning</small><p>PyTorch · Keras · scikit-learn · Transformers</p></div><div><small>Scientific computing</small><p>Python · MATLAB · R · NumPy · SLURM</p></div><div><small>Computational biology</small><p>Scanpy · AnnData · Seurat · AlphaMissense</p></div><div><small>Software engineering</small><p>Git · Linux · SQL · Angular · AWS · REST APIs</p></div></div></div>
+</section>
+<section id="contact" class="section-wrap content-section contact">
+   <div><p class="eyebrow">GET IN TOUCH</p><h2>Let's connect.</h2><p>I'm interested in research opportunities and collaborations in NeuroAI, machine learning, computational biology, and AI-driven scientific discovery.</p></div>
+   <div class="contact-actions"><a href="mailto:ssingh860@gatech.edu" class="button primary">Email me</a><button class="button secondary" id="copy-email" data-email="ssingh860@gatech.edu">Copy email</button><span class="email-display">ssingh860@gatech.edu</span><span id="copy-message" class="sr-only" role="status"></span></div>
+</section>
+</main>
+<footer class="site-footer section-wrap"><span>© <span id="year">2026</span> Shivali Singh</span><span>Built with open web technologies · HTML, CSS & JavaScript</span><a href="#about">Back to top</a></footer>
 </body>
 </html>
