@@ -1,33 +1,63 @@
 ---
 layout: default
-title: Home
+title: About
 nav: home
 ---
-<div class="home-heading">
-  <h1>Hi, I'm Shivali!</h1>
-</div>
-<div class="intro-text">
-  <p>I'm a computer science undergraduate at <a href="https://www.gatech.edu/">Georgia Tech</a>, minoring in mathematics. My research interests are in NeuroAI and computational biology, especially the use of machine learning to understand neural and biological systems.</p>
-  <p>At Georgia Tech's LIT Lab, I work with Dr. Anya Ivanova and Dr. Jin Li on modeling changes in brain connectivity during naturalistic language comprehension. I also work with Dr. Hailing Shi at Emory University, studying cellular phenotypes in brain organoids through microscopy and spatial transcriptomics.</p>
-  <p>Previously, I worked in Georgia Tech's Zhang Lab on transformer-based biomarker discovery and spatial transcriptomic analysis of pancreatic cancer.</p>
-</div>
-<hr class="section-rule">
+<section class="about-section" aria-labelledby="about-heading">
+  <div class="home-heading">
+    <h1 id="about-heading"><strong>Shivali</strong> Singh</h1>
+    <p class="affiliation">B.S. Computer Science, Minor in Mathematics · Georgia Tech '28</p>
+  </div>
+  <div class="about-body{% if site.profile_image %} with-profile{% endif %}">
+    <div class="intro-text">
+      <p>Hi! I'm a computer science undergraduate at <a href="https://www.gatech.edu/">Georgia Tech</a>, minoring in mathematics. My research interests are in NeuroAI and computational biology, especially the use of machine learning to understand neural and biological systems.</p>
+      <p>At Georgia Tech's LIT Lab, I work with Dr. Anya Ivanova and Dr. Jin Li on modeling changes in brain connectivity during naturalistic language comprehension. I also work with Dr. Hailing Shi at <a href="https://www.hailing-shi-lab.org/">Emory University</a>, studying cellular phenotypes in brain organoids through microscopy and spatial transcriptomics.</p>
+      <p>Previously, I worked in Georgia Tech's Zhang Lab on transformer-based biomarker discovery and spatial transcriptomic analysis of pancreatic cancer.</p>
+      <div class="profile-links" aria-label="Profile links">
+        <a href="mailto:ssingh860@gatech.edu">Email</a><span aria-hidden="true">/</span>
+        <a href="https://github.com/shivali917">GitHub</a><span aria-hidden="true">/</span>
+        <a href="https://www.linkedin.com/in/shivali-s-9576191b7/">LinkedIn</a><span aria-hidden="true">/</span>
+        <a href="{{ '/cv.html' | relative_url }}">CV</a>
+      </div>
+    </div>
+    {% if site.profile_image %}
+    <figure class="profile-photo">
+      <img src="{{ site.profile_image | relative_url }}" alt="Shivali Singh" width="335" height="447" fetchpriority="high">
+    </figure>
+    {% endif %}
+  </div>
+</section>
 <section id="research" class="home-section" aria-labelledby="research-title">
-  <div class="section-header"><h2 id="research-title">Selected research</h2><a href="{{ '/research.html' | relative_url }}" class="small-link">View all research</a></div>
+  <div class="section-header"><h2 id="research-title">Selected research</h2><a href="{{ '/research.html' | relative_url }}" class="small-link">All research</a></div>
   <ul class="work-list">
-    <li><div><a class="work-link" href="{{ '/research.html#neuroai' | relative_url }}">Language models &amp; dynamic brain connectivity</a><p>Encoding models for time-varying functional connectivity during story comprehension, using contextual GPT-2 representations.</p><span class="work-meta">LIT Lab, Georgia Tech · ongoing</span></div></li>
-    <li><div><a class="work-link" href="{{ '/research.html#organoids' | relative_url }}">Characterizing cellular phenotypes in brain organoids</a><p>Classification of disease-associated cellular phenotypes from microscopy and spatial gene expression data.</p><span class="work-meta">Shi Lab, Emory · ongoing</span></div></li>
-    <li><div><a class="work-link" href="{{ '/research.html#cancer' | relative_url }}">Deep learning for pancreatic cancer</a><p>Prognostic lncRNA candidate identification and graph-based reconstruction of 3D tumor organization.</p><span class="work-meta">Zhang Lab, Georgia Tech · 2024–25</span></div></li>
+    <li>
+      <div class="work-meta">LIT Lab · Georgia Tech <span class="work-date">2026–present</span></div>
+      <a class="work-link" href="{{ '/research.html#neuroai' | relative_url }}">Language model representations and dynamic functional connectivity</a>
+      <p>Encoding models for time-varying functional connectivity during story comprehension using contextual GPT-2 representations.</p>
+    </li>
+    <li>
+      <div class="work-meta">Shi Lab · Emory University <span class="work-date">2025–present</span></div>
+      <a class="work-link" href="{{ '/research.html#organoids' | relative_url }}">Characterizing cellular phenotypes in brain organoids</a>
+      <p>Classification of disease-associated cellular phenotypes from microscopy and spatial gene expression data.</p>
+    </li>
+    <li>
+      <div class="work-meta">Shi Lab · Emory University <span class="work-date">2025–present</span></div>
+      <a class="work-link" href="{{ '/research.html#mecp2' | relative_url }}">Computational analysis of MECP2 missense variants</a>
+      <p>Variant-effect prediction and protein modeling alongside molecular cloning.</p>
+    </li>
+    <li>
+      <div class="work-meta">Zhang Lab · Georgia Tech <span class="work-date">2024–2025</span></div>
+      <a class="work-link" href="{{ '/research.html#cancer' | relative_url }}">Deep learning for spatial transcriptomics and pancreatic cancer</a>
+      <p>Prognostic lncRNA candidate identification and graph-based reconstruction of three-dimensional tumor organization.</p>
+    </li>
   </ul>
 </section>
-<hr class="section-rule">
 <section id="experience" class="home-section">
   <h2>Beyond research</h2>
-  <p>In summer 2026, I interned as a software engineer at SaaS Logistic, where I developed full-stack software for transportation workflows. I also serve as Vice President of Finance for the Georgia Tech American Red Cross chapter.</p>
-  <p>See my <a href="{{ '/cv.html' | relative_url }}">CV</a>.</p>
+  <p>In summer 2026, I interned as a software engineer at SaaS Logistic, developing full-stack software for transportation workflows. I also serve as Vice President of Finance for the Georgia Tech American Red Cross chapter.</p>
+  <p>Outside the lab, I enjoy playing golf, listening to music, and traveling.</p>
 </section>
-<hr class="section-rule">
-<section id="contact" class="home-section contact-section">
+<section id="contact" class="contact-section home-section">
   <h2>Contact</h2>
   <p>If your research overlaps with mine or you'd like to discuss a project, feel free to email me at <a href="mailto:ssingh860@gatech.edu">ssingh860@gatech.edu</a>.</p>
 </section>

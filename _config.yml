@@ -8,3 +8,4 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+profile_image: /assets/shivali.png

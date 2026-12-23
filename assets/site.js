@@ -7,7 +7,7 @@
       toggle.innerHTML = mode === "dark" ? "☼ <span>day</span>" : "☾ <span>night</span>";
       toggle.setAttribute("aria-label", mode === "dark" ? "Switch to day theme" : "Switch to night theme");
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", mode === "dark" ? "#171b24" : "#f7f7fa");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", mode === "dark" ? "#191a1e" : "#ffffff");
   };
   let stored = "dark";
   try { stored = localStorage.getItem("shivali-theme-v2") || "dark"; } catch {}

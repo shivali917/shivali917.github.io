@@ -4,57 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ site.description | escape }}">
-  <meta name="theme-color" content="#171b24">
-  <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+  <meta name="theme-color" content="#191a1e">
+  <title>{% if page.nav == "home" %}{{ site.title | escape }}{% else %}{{ page.title | escape }} | {{ site.title | escape }}{% endif %}</title>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <script defer src="{{ '/assets/site.js' | relative_url }}"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <div class="site-frame">
-    <header class="masthead">
-      <div class="masthead-inner">
-        <a href="{{ '/' | relative_url }}" class="wordmark">Shivali Singh<span class="wordmark-period">.</span></a>
-        <div class="toolbar">
-          <nav aria-label="Main navigation">
-            <a href="{{ '/' | relative_url }}" {% if page.nav == "home" %}aria-current="page"{% endif %}>Home</a>
-            <a href="{{ '/research.html' | relative_url }}" {% if page.nav == "research" %}aria-current="page"{% endif %}>Research</a>
-            <a href="{{ '/cv.html' | relative_url }}" {% if page.nav == "cv" %}aria-current="page"{% endif %}>CV</a>
-            <a href="{{ '/#contact' | relative_url }}">Contact</a>
-          </nav>
-          <button id="theme-switch" class="theme-switch" type="button" aria-label="Switch to day theme">☼ <span>day</span></button>
-        </div>
-      </div>
-    </header>
-    <div class="page-grid">
-      <aside class="sidebar" aria-label="Profile and links">
-        <section class="side-section">
-          <h2>Currently</h2>
-          <p class="sidebar-role">Computer Science<br>Georgia Tech ’28<br><span>Minor in Mathematics</span></p>
-          <p class="sidebar-role">Undergraduate researcher<br><span>LIT Lab · Shi Lab</span></p>
-        </section>
-        <section class="side-section" aria-label="Research interests">
-          <h2>Research interests</h2>
-          <ul class="side-list"><li>NeuroAI</li><li>Machine learning</li><li>Computational biology</li><li>Mathematics</li></ul>
-        </section>
-        <section class="side-section">
-          <h2>Links</h2>
-          <ul class="sidebar-links">
-            <li><a href="https://github.com/shivali917">GitHub</a></li>
-            <li><a href="mailto:ssingh860@gatech.edu">Email</a></li>
-            <li><a href="{{ '/cv.html' | relative_url }}">Curriculum vitae</a></li>
-          </ul>
-        </section>
-      </aside>
-      <main id="content" class="main-content">
-        {{ content }}
-      </main>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="{{ '/' | relative_url }}" class="wordmark"><strong>Shivali</strong> Singh</a>
+      <nav aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}" {% if page.nav == "home" %}aria-current="page"{% endif %}>About</a>
+        <a href="{{ '/research.html' | relative_url }}" {% if page.nav == "research" %}aria-current="page"{% endif %}>Research</a>
+        <a href="{{ '/cv.html' | relative_url }}" {% if page.nav == "cv" %}aria-current="page"{% endif %}>CV</a>
+        <a href="{{ '/#contact' | relative_url }}">Contact</a>
+        <button id="theme-switch" class="theme-switch" type="button" aria-label="Switch to day theme">☼ <span>day</span></button>
+      </nav>
     </div>
-    <footer class="status-bar">
+  </header>
+  <main id="content" class="main-content{% if page.nav == 'home' %} home-page{% endif %}">
+    {{ content }}
+  </main>
+  <footer class="status-bar">
+    <div class="footer-inner">
       <span>© 2026 Shivali Singh</span>
-      <span>Made with <a href="https://jekyllrb.com/">Jekyll</a> · Updated Dec 23, 2026</span>
-    </footer>
-  </div>
+      <span>Built with <a href="https://jekyllrb.com/">Jekyll</a> · Updated Dec 23, 2026</span>
+    </div>
+  </footer>
 </body>
 </html>
